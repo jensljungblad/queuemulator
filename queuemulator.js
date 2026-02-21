@@ -30,7 +30,7 @@ const appState = {
 	lastPointAtMs: null
 };
 
-function buildChart(containerId, title, yAxisTitle, valueDecimals = 2, yAxisMax = null, yAxisPlotLines = []) {
+function buildChart(containerId, title, yAxisTitle, valueDecimals = 2, yAxisMax = null, yAxisPlotLines = [], tooltipValueFormatter = null) {
 	return Highcharts.chart(containerId, {
 		chart: {
 			type: 'spline',
@@ -60,7 +60,12 @@ function buildChart(containerId, title, yAxisTitle, valueDecimals = 2, yAxisMax 
 		},
 		tooltip: {
 			headerFormat: '',
-			pointFormat: `<b>{series.name}</b>: {point.y:.${valueDecimals}f}`
+			formatter: function () {
+				const formattedValue = typeof tooltipValueFormatter === 'function'
+					? tooltipValueFormatter(this.y)
+					: `${Highcharts.numberFormat(this.y, valueDecimals)} ${yAxisTitle}`;
+				return `<b>${this.series.name}</b>: ${formattedValue}`;
+			}
 		},
 		plotOptions: {
 			series: {
@@ -106,8 +111,8 @@ function initializeCharts() {
 	appState.charts.throughput = buildChart('throughput', 'Throughput', 'jobs/s', 2);
 	appState.charts.utilization = buildChart('utilization', 'Utilization', '%', 1, null, [{ value: 100, className: 'threshold', zIndex: 1 }]);
 	appState.charts.backlog = buildChart('backlog', 'Backlog', 'jobs', 0);
-	appState.charts.queueLatency = buildChart('queueLatency', 'Queue latency', 'ms', 2);
-	appState.charts.latency = buildChart('latency', 'Latency', 'ms', 2);
+	appState.charts.queueLatency = buildChart('queueLatency', 'Queue latency', 'ms', 2, null, [], formatLatencyTooltipValue);
+	appState.charts.latency = buildChart('latency', 'Latency', 'ms', 2, null, [], formatLatencyTooltipValue);
 }
 
 function getAllCharts() {
@@ -221,6 +226,19 @@ function clampNonNegative(value) {
 		return 0;
 	}
 	return value;
+}
+
+function formatLatencyTooltipValue(valueMs) {
+	const safeValueMs = clampNonNegative(valueMs);
+	if (safeValueMs >= 60000) {
+		return `${Highcharts.numberFormat(safeValueMs / 60000, 2)} min`;
+	}
+
+	if (safeValueMs >= 1000) {
+		return `${Highcharts.numberFormat(safeValueMs / 1000, 2)} s`;
+	}
+
+	return `${Highcharts.numberFormat(safeValueMs, 2)} ms`;
 }
 
 function readConfigFromDom() {
