@@ -410,11 +410,24 @@ function onConfigChange() {
 	readConfigFromDom();
 }
 
+function updateDarkModeButton() {
+	const icon = document.getElementById('darkModeIcon');
+	if (!icon) {
+		return;
+	}
+
+	const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+	const darkMode = currentTheme === 'dark';
+	icon.classList.toggle('bi-sun-fill', darkMode);
+	icon.classList.toggle('bi-moon-fill', !darkMode);
+}
+
 function toggleDarkMode() {
 	const html = document.documentElement;
 	const currentTheme = html.getAttribute('data-bs-theme');
 	const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
 	html.setAttribute('data-bs-theme', nextTheme);
+	updateDarkModeButton();
 
 	const darkMode = nextTheme === 'dark';
 	const chartElements = [
@@ -448,6 +461,7 @@ function initializeApp() {
 	resetChartAggregation();
 	onConfigChange();
 	updatePlayPauseButton();
+	updateDarkModeButton();
 }
 
 window.startSimulation = startSimulation;
