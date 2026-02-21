@@ -44,3 +44,9 @@
   fill: rgb(33, 37, 41) !important;
   stroke: rgb(133, 133, 133) !important;
 }
+
+.threshold {
+  stroke: #dc3545;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}

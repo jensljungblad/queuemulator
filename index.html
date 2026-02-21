@@ -5,16 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Queuemulator</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
-      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://code.highcharts.com/css/highcharts.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="queuemulator.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
-    <script src="https://code.highcharts.com/highcharts.js"></script>
-    <script src="https://code.highcharts.com/stock/modules/stock.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="https://code.highcharts.com/highcharts.js"></script>
+    <script defer src="queuemulator.js"></script>
   </head>
   <body class="bg-body">
     <nav class="navbar navbar-expand-md">
@@ -22,18 +20,16 @@
         <span class="navbar-brand" href="#"><i class="bi-lightning-fill"></i> Queuemulator</span>
 
         <div>
-          <button type="button" id="playPauseButton" onclick="toggleSimulation();" class="btn btn-link p-1"><i id="playPauseIcon" class="bi-play-circle-fill fs-3"></i></button>
-          <button type="button" onclick="resetSimulation();" class="btn btn-link p-1"><i class="bi-stop-circle-fill fs-3"></i></button>
-          <button type="button" onclick="toggleDarkMode();" class="btn btn-link"><i class="bi-moon-fill"></i></button>
+          <button type="button" id="playPauseButton" onclick="toggleSimulation();" class="btn btn-link p-1"><i id="playPauseIcon" class="bi-play-fill fs-3"></i></button>
+          <button type="button" onclick="resetSimulation();" class="btn btn-link p-1"><i class="bi-stop-fill fs-3"></i></button>
+          <button type="button" onclick="toggleDarkMode();" class="btn btn-link "><i class="bi-moon-fill"></i></button>
         </div>
       </div>
     </nav>
 
     <main class="container-fluid">
-
       <div class="row">
         <div class="col">
-
           <div class="row">
             <div class="col">
               <!-- Enqueue Rate -->
@@ -44,7 +40,7 @@
                     title="Incoming job rate (jobs per second) after applying enqueue rate jitter."></i>
                 </div>
                 <div class="card-body">
-                  <div id="enqueueRate" style="width:100%; height:250px;" class="highcharts-dark"></div>
+                  <div id="enqueueRate" style="height:200px;" class="highcharts-dark"></div>
                 </div>
               </div>
             </div>
@@ -57,13 +53,25 @@
                     title="Completed jobs per second based on worker capacity, service time, and backlog."></i>
                 </div>
                 <div class="card-body">
-                  <div id="throughput" style="width:100%; height:250px;" class="highcharts-dark"></div>
+                  <div id="throughput" style="height:200px;" class="highcharts-dark"></div>
                 </div>
               </div>
             </div>
           </div>
-
           <div class="row">
+            <div class="col">
+              <!-- Utilization -->
+              <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <span>Utilization</span>
+                  <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
+                    title="Arrival rate divided by processing capacity (lambda/mu), shown as a percent. The red line marks 100% capacity."></i>
+                </div>
+                <div class="card-body">
+                  <div id="utilization" style="height:200px;" class="highcharts-dark"></div>
+                </div>
+              </div>
+            </div>
             <div class="col">
               <!-- Backlog -->
               <div class="card mb-3">
@@ -73,7 +81,22 @@
                     title="Current queued jobs waiting to be processed (latest value in each update window)."></i>
                 </div>
                 <div class="card-body">
-                  <div id="backlog" style="width:100%; height:250px;" class="highcharts-dark"></div>
+                  <div id="backlog" style="height:200px;" class="highcharts-dark"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <!-- Queue Latency -->
+              <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <span>Queue latency</span>
+                  <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
+                    title="Time spent waiting in the queue before processing starts."></i>
+                </div>
+                <div class="card-body">
+                  <div id="queueLatency" style="height:200px;" class="highcharts-dark"></div>
                 </div>
               </div>
             </div>
@@ -86,13 +109,13 @@
                     title="End-to-end latency: queue wait time plus service time."></i>
                 </div>
                 <div class="card-body">
-                  <div id="latency" style="width:100%; height:250px;" class="highcharts-dark"></div>
+                  <div id="latency" style="height:200px;" class="highcharts-dark"></div>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
+
         <div class="col-3">
           <!-- Configuration -->
           <div class="card mb-3">
@@ -137,12 +160,8 @@
               </div>
             </div>
           </div>
-
         </div>
       </div>
-
     </main>
-
-    <script src="script.js"></script>
   </body>
 </html>

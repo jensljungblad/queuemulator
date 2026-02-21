@@ -20,6 +20,8 @@ const appState = {
 		tickCount: 0,
 		enqueueRateSum: 0,
 		throughputSum: 0,
+		utilizationSum: 0,
+		queueLatencySum: 0,
 		latencySum: 0,
 		backlogLast: 0
 	},
@@ -28,7 +30,7 @@ const appState = {
 	lastPointAtMs: null
 };
 
-function buildChart(containerId, title, yAxisTitle, valueDecimals = 2) {
+function buildChart(containerId, title, yAxisTitle, valueDecimals = 2, yAxisMax = null, yAxisPlotLines = []) {
 	return Highcharts.chart(containerId, {
 		chart: {
 			type: 'spline',
@@ -52,6 +54,8 @@ function buildChart(containerId, title, yAxisTitle, valueDecimals = 2) {
 		},
 		yAxis: {
 			min: 0,
+			max: yAxisMax ?? undefined,
+			plotLines: yAxisPlotLines,
 			title: { text: yAxisTitle }
 		},
 		tooltip: {
@@ -80,6 +84,8 @@ function resetChartAggregation() {
 	appState.chartAggregation.tickCount = 0;
 	appState.chartAggregation.enqueueRateSum = 0;
 	appState.chartAggregation.throughputSum = 0;
+	appState.chartAggregation.utilizationSum = 0;
+	appState.chartAggregation.queueLatencySum = 0;
 	appState.chartAggregation.latencySum = 0;
 	appState.chartAggregation.backlogLast = 0;
 }
@@ -98,7 +104,9 @@ function applyFixedWindow(windowEndMs, redraw = false) {
 function initializeCharts() {
 	appState.charts.enqueueRate = buildChart('enqueueRate', 'Enqueue Rate', 'jobs/s', 2);
 	appState.charts.throughput = buildChart('throughput', 'Throughput', 'jobs/s', 2);
+	appState.charts.utilization = buildChart('utilization', 'Utilization', '%', 1, null, [{ value: 100, className: 'threshold', zIndex: 1 }]);
 	appState.charts.backlog = buildChart('backlog', 'Backlog', 'jobs', 0);
+	appState.charts.queueLatency = buildChart('queueLatency', 'Queue latency', 'ms', 2);
 	appState.charts.latency = buildChart('latency', 'Latency', 'ms', 2);
 }
 
@@ -106,7 +114,9 @@ function getAllCharts() {
 	return [
 		appState.charts.enqueueRate,
 		appState.charts.throughput,
+		appState.charts.utilization,
 		appState.charts.backlog,
+		appState.charts.queueLatency,
 		appState.charts.latency
 	].filter((chart) => Boolean(chart));
 }
@@ -258,12 +268,19 @@ function calculateProcessCapacityJobsPerSecond(serviceTimeMs) {
 	return workers / (serviceTimeMs / 1000);
 }
 
-function computeLatencyMs(backlog, throughput, serviceTimeMs) {
+function computeQueueWaitMs(backlog, throughput, serviceTimeMs) {
 	if (throughput <= 0) {
 		return backlog > 0 ? serviceTimeMs : 0;
 	}
 
-	const queueWaitMs = (backlog / throughput) * 1000;
+	return clampNonNegative((backlog / throughput) * 1000);
+}
+
+function computeLatencyMs(queueWaitMs, serviceTimeMs) {
+	if (!Number.isFinite(queueWaitMs)) {
+		return 0;
+	}
+
 	return clampNonNegative(queueWaitMs + serviceTimeMs);
 }
 
@@ -274,6 +291,8 @@ function tickSimulation() {
 	const sampledEnqueueRate = sampleWithJitter(appState.config.enqueueRate, appState.config.enqueueRateJitterPct);
 	const sampledServiceTimeMs = sampleWithJitter(appState.config.serviceTimeMs, appState.config.serviceTimeJitterPct);
 	const processCapacity = calculateProcessCapacityJobsPerSecond(sampledServiceTimeMs);
+	const utilizationRatio = processCapacity > 0 ? sampledEnqueueRate / processCapacity : 0;
+	const utilizationPct = clampNonNegative(utilizationRatio) * 100;
 
 	const enqueuedThisTick = sampledEnqueueRate * dtSeconds;
 	appState.backlog += enqueuedThisTick;
@@ -284,10 +303,13 @@ function tickSimulation() {
 	appState.backlog = clampNonNegative(appState.backlog);
 
 	const throughput = processedThisTick / dtSeconds;
-	const latencyMs = computeLatencyMs(appState.backlog, throughput, sampledServiceTimeMs);
+	const queueWaitMs = computeQueueWaitMs(appState.backlog, throughput, sampledServiceTimeMs);
+	const latencyMs = computeLatencyMs(queueWaitMs, sampledServiceTimeMs);
 	appState.chartAggregation.tickCount += 1;
 	appState.chartAggregation.enqueueRateSum += sampledEnqueueRate;
 	appState.chartAggregation.throughputSum += throughput;
+	appState.chartAggregation.utilizationSum += utilizationPct;
+	appState.chartAggregation.queueLatencySum += Number.isFinite(queueWaitMs) ? queueWaitMs : 0;
 	appState.chartAggregation.latencySum += latencyMs;
 	appState.chartAggregation.backlogLast = appState.backlog;
 
@@ -300,19 +322,25 @@ function tickSimulation() {
 	const pointCount = appState.chartAggregation.tickCount;
 	const avgEnqueueRate = appState.chartAggregation.enqueueRateSum / pointCount;
 	const avgThroughput = appState.chartAggregation.throughputSum / pointCount;
+	const avgUtilization = appState.chartAggregation.utilizationSum / pointCount;
+	const avgQueueLatencyMs = appState.chartAggregation.queueLatencySum / pointCount;
 	const avgLatencyMs = appState.chartAggregation.latencySum / pointCount;
 	const backlogLast = Math.round(appState.chartAggregation.backlogLast);
 	resetChartAggregation();
 
 	pushPoint(appState.charts.enqueueRate, nowMs, avgEnqueueRate);
 	pushPoint(appState.charts.throughput, nowMs, avgThroughput);
+	pushPoint(appState.charts.utilization, nowMs, avgUtilization);
 	pushPoint(appState.charts.backlog, nowMs, backlogLast);
+	pushPoint(appState.charts.queueLatency, nowMs, avgQueueLatencyMs);
 	pushPoint(appState.charts.latency, nowMs, avgLatencyMs);
 	applyFixedWindow(nowMs, false);
 
 	appState.charts.enqueueRate.redraw(false);
 	appState.charts.throughput.redraw(false);
+	appState.charts.utilization.redraw(false);
 	appState.charts.backlog.redraw(false);
+	appState.charts.queueLatency.redraw(false);
 	appState.charts.latency.redraw(false);
 }
 
@@ -329,8 +357,8 @@ function updatePlayPauseButton() {
 		return;
 	}
 
-	icon.classList.toggle('bi-play-circle-fill', !appState.running);
-	icon.classList.toggle('bi-pause-circle-fill', appState.running);
+	icon.classList.toggle('bi-play-fill', !appState.running);
+	icon.classList.toggle('bi-pause-fill', appState.running);
 }
 
 function startSimulation() {
@@ -392,7 +420,9 @@ function toggleDarkMode() {
 	const chartElements = [
 		document.getElementById('enqueueRate'),
 		document.getElementById('throughput'),
+		document.getElementById('utilization'),
 		document.getElementById('backlog'),
+		document.getElementById('queueLatency'),
 		document.getElementById('latency')
 	];
 
