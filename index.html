@@ -15,7 +15,7 @@
     <script defer src="queuemulator.js"></script>
   </head>
   <body class="bg-body">
-    <nav class="navbar navbar-expand-md">
+    <nav class="navbar navbar-expand-md sticky-top bg-body">
       <div class="container-fluid">
         <span class="navbar-brand" href="#"><i class="bi-lightning-fill"></i> Queuemulator</span>
 
@@ -28,10 +28,10 @@
     </nav>
 
     <main class="container-fluid">
-      <div class="row">
-        <div class="col">
+      <div class="row flex-column flex-lg-row">
+        <div class="col-12 col-lg-9 order-2 order-lg-1">
           <div class="row">
-            <div class="col">
+            <div class="col-12 col-lg-6">
               <!-- Enqueue Rate -->
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -44,7 +44,7 @@
                 </div>
               </div>
             </div>
-            <div class="col">
+            <div class="col-12 col-lg-6">
               <!-- Throughput -->
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -59,7 +59,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col">
+            <div class="col-12 col-lg-6">
               <!-- Utilization -->
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -72,7 +72,7 @@
                 </div>
               </div>
             </div>
-            <div class="col">
+            <div class="col-12 col-lg-6">
               <!-- Backlog -->
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -87,7 +87,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col">
+            <div class="col-12 col-lg-6">
               <!-- Queue Latency -->
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -100,7 +100,7 @@
                 </div>
               </div>
             </div>
-            <div class="col">
+            <div class="col-12 col-lg-6">
               <!-- Latency -->
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -115,8 +115,7 @@
             </div>
           </div>
         </div>
-
-        <div class="col-3">
+        <div class="col-12 col-lg-3 order-1 order-lg-2">
           <!-- Configuration -->
           <div class="card mb-3">
             <div class="card-header" data-bs-toggle="collapse" href="#settings" style="cursor:pointer;">
