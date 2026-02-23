@@ -65,7 +65,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Utilization</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="The enqueue rate as a percentage of what your workers can handle — how hard they are working"></i>
+                    title="The enqueue rate as a percentage of what the workers can handle — how hard they are working"></i>
                 </div>
                 <div class="card-body">
                   <div id="utilization" style="height:200px;" class="highcharts-light"></div>
@@ -78,7 +78,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Backlog</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="The number of jobs waiting to be processed"></i>
+                    title="The number of jobs waiting in the queue to be processed"></i>
                 </div>
                 <div class="card-body">
                   <div id="backlog" style="height:200px;" class="highcharts-light"></div>
@@ -93,7 +93,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Wait time</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="The time a job spends waiting before a worker picks it up"></i>
+                    title="The time jobs spend waiting in the queue before being picked up by a worker"></i>
                 </div>
                 <div class="card-body">
                   <div id="waitTime" style="height:200px;" class="highcharts-light"></div>
@@ -106,7 +106,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Total time</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="The time a job takes from enqueue to completion"></i>
+                    title="The time jobs take from enqueue to completion"></i>
                 </div>
                 <div class="card-body">
                   <div id="totalTime" style="height:200px;" class="highcharts-light"></div>
