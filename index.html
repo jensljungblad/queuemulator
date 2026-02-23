@@ -123,39 +123,49 @@
             </div>
             <div class="card-body collapse show" id="settings">
               <div class="form-floating mb-3">
-                <input type="text" class="form-control" value="5 ">
+                <input type="number" id="workers_number" class="form-control" value="5" min="0" max="100" step="1"
+                  oninput="this.nextElementSibling.value = this.value"
+                  onchange="onConfigChange()">
                 <input type="range" class="form-range mt-1" id="workers" min=0 max=100 value="5" step="1"
-                  oninput="this.previousElementSibling.value = this.value + ' '"
+                  oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <label for="floatingInput">Workers</label>
+                <label for="workers_number">Workers</label>
               </div>
               <div class="form-floating mb-3">
-                <input type="text" class="form-control" value="10 jobs/s">
+                <input type="number" id="queue_enqueue_rate_number" class="form-control" value="10" min="0" max="100" step="1"
+                  oninput="this.nextElementSibling.value = this.value"
+                  onchange="onConfigChange()">
                 <input type="range" class="form-range mt-1" id="queue_enqueue_rate" min=0 max=100 value="10" step="1"
-                  oninput="this.previousElementSibling.value = this.value + ' jobs/s'"
+                  oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <label for="floatingInput">Enqueue rate</label>
+                <label for="queue_enqueue_rate_number">Enqueue rate (jobs/s)</label>
               </div>
               <div class="form-floating mb-3">
-                <input type="text" class="form-control" value="10 %">
+                <input type="number" id="queue_enqueue_rate_jitter_number" class="form-control" value="10" min="0" max="100" step="1"
+                  oninput="this.nextElementSibling.value = this.value"
+                  onchange="onConfigChange()">
                 <input type="range" class="form-range mt-1" id="queue_enqueue_rate_jitter" min=0 max=100 value="10" step="1"
-                  oninput="this.previousElementSibling.value = this.value + ' %'"
+                  oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <label for="floatingInput">Enqueue rate jitter</label>
+                <label for="queue_enqueue_rate_jitter_number">Enqueue rate jitter (%)</label>
               </div>
               <div class="form-floating mb-3">
-                <input type="text" class="form-control" value="100 ms">
+                <input type="number" id="queue_processing_time_number" class="form-control" value="100" min="0" max="10000" step="10"
+                  oninput="this.nextElementSibling.value = this.value"
+                  onchange="onConfigChange()">
                 <input type="range" class="form-range mt-1" id="queue_processing_time" min=0 max=10000 value="100" step="10"
-                  oninput="this.previousElementSibling.value = this.value + ' ms'"
+                  oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <label for="floatingInput">Processing time</label>
+                <label for="queue_processing_time_number">Processing time (ms)</label>
               </div>
               <div class="form-floating mb-3">
-                <input type="text" class="form-control" value="10 %">
-                <input type="range" class="form-range mt-1" id="queue_processing_time_jitter" min=0 max=100 value="10" step="1"
-                  oninput="this.previousElementSibling.value = this.value + ' %'"
+                <input type="number" id="queue_processing_time_jitter_number" class="form-control" value="10" min="0" max="100" step="1"
+                  oninput="this.nextElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <label for="floatingInput">Processing time jitter</label>
+                <input type="range" class="form-range mt-1" id="queue_processing_time_jitter" min=0 max=100 value="10" step="1"
+                  oninput="this.previousElementSibling.value = this.value"
+                  onchange="onConfigChange()">
+                <label for="queue_processing_time_jitter_number">Processing time jitter (%)</label>
               </div>
             </div>
           </div>
