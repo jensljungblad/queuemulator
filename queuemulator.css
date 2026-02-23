@@ -1,20 +1,13 @@
-.highcharts-light {
-  /* Colors for data series and points */
-  --highcharts-color-0: #20c997;
-  --highcharts-color-1: #fd7e14;
-  --highcharts-color-2: #6f42c1;
+.highcharts-light,
+.highcharts-dark {
+  --highcharts-color-0: #0d6efd;
+  --highcharts-color-1: #198754;
+  --highcharts-color-2: #dc3545;
 }
 
 .highcharts-dark {
-  /* Colors for data series and points */
-  --highcharts-color-0: #20c997;
-  --highcharts-color-1: #fd7e14;
-  --highcharts-color-2: #6f42c1;
-
-  /* UI colors */
   --highcharts-background-color: #212529;
 
-  /* Neutral color variations */
   --highcharts-neutral-color-100: rgb(255, 255, 255);
   --highcharts-neutral-color-80: rgb(214, 214, 214);
   --highcharts-neutral-color-60: rgb(173, 173, 173);
@@ -24,25 +17,11 @@
   --highcharts-neutral-color-5: rgb(61, 61, 61);
   --highcharts-neutral-color-3: rgb(57, 57, 57);
 
-  /* Highlight color variations */
-  --highcharts-highlight-color-100: rgb(122, 167, 255);
-  --highcharts-highlight-color-80: rgb(108, 144, 214);
-  --highcharts-highlight-color-60: rgb(94, 121, 173);
-  --highcharts-highlight-color-20: rgb(65, 74, 92);
-  --highcharts-highlight-color-10: rgb(58, 63, 71);
-}
-
-.highcharts-dark .highcharts-axis-labels text {
-  fill: rgb(214, 214, 214) !important;
-}
-
-.highcharts-dark .highcharts-tooltip text {
-  fill: rgb(255, 255, 255) !important;
-}
-
-.highcharts-dark .highcharts-tooltip-box {
-  fill: rgb(33, 37, 41) !important;
-  stroke: rgb(133, 133, 133) !important;
+  --highcharts-highlight-color-100: rgb(110, 168, 254);
+  --highcharts-highlight-color-80: rgb(61, 139, 253);
+  --highcharts-highlight-color-60: rgb(17, 95, 211);
+  --highcharts-highlight-color-20: rgb(29, 52, 83);
+  --highcharts-highlight-color-10: rgb(31, 44, 62);
 }
 
 .threshold {

@@ -35,7 +35,7 @@ function buildChart(containerId, title, yAxisTitle, valueDecimals = 2, yAxisMax 
 		chart: {
 			type: 'spline',
 			animation: false,
-			backgroundColor: 'transparent'
+			styledMode: true
 		},
 		title: { text: null },
 		credits: { enabled: false },
@@ -47,8 +47,7 @@ function buildChart(containerId, title, yAxisTitle, valueDecimals = 2, yAxisMax 
 			tickLength: 0,
 			labels: { enabled: false },
 			crosshair: {
-				width: 1,
-				color: 'rgba(160,160,160,0.4)'
+				width: 1
 			},
 			title: { text: null }
 		},
@@ -494,7 +493,6 @@ function toggleDarkMode() {
 	updateDarkModeButton();
 
 	Object.values(appState.charts).forEach((chart) => {
-		chart.update({ chart: { backgroundColor: 'transparent' } }, false, false, false);
 		chart.redraw();
 	});
 }
