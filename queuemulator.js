@@ -428,6 +428,50 @@ function onConfigChange() {
 	readConfigFromDom();
 }
 
+function getSystemTheme() {
+	if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+		return 'dark';
+	}
+	return 'light';
+}
+
+function getStoredTheme() {
+	return localStorage.getItem('queuemulator-theme');
+}
+
+function saveTheme(theme) {
+	localStorage.setItem('queuemulator-theme', theme);
+}
+
+function applyTheme(theme) {
+	document.documentElement.setAttribute('data-bs-theme', theme);
+
+	const isDark = theme === 'dark';
+	const chartElements = [
+		document.getElementById('enqueueRate'),
+		document.getElementById('throughput'),
+		document.getElementById('utilization'),
+		document.getElementById('backlog'),
+		document.getElementById('queueLatency'),
+		document.getElementById('latency')
+	];
+
+	chartElements.forEach((element) => {
+		if (!element) {
+			return;
+		}
+		element.classList.toggle('highcharts-dark', isDark);
+		element.classList.toggle('highcharts-light', !isDark);
+	});
+}
+
+function initializeTheme() {
+	const storedTheme = getStoredTheme();
+	const theme = storedTheme || getSystemTheme();
+	applyTheme(theme);
+	updateDarkModeButton();
+}
+
 function updateDarkModeButton() {
 	const icon = document.getElementById('darkModeIcon');
 	if (!icon) {
@@ -444,26 +488,10 @@ function toggleDarkMode() {
 	const html = document.documentElement;
 	const currentTheme = html.getAttribute('data-bs-theme');
 	const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-	html.setAttribute('data-bs-theme', nextTheme);
+
+	saveTheme(nextTheme);
+	applyTheme(nextTheme);
 	updateDarkModeButton();
-
-	const darkMode = nextTheme === 'dark';
-	const chartElements = [
-		document.getElementById('enqueueRate'),
-		document.getElementById('throughput'),
-		document.getElementById('utilization'),
-		document.getElementById('backlog'),
-		document.getElementById('queueLatency'),
-		document.getElementById('latency')
-	];
-
-	chartElements.forEach((element) => {
-		if (!element) {
-			return;
-		}
-		element.classList.toggle('highcharts-dark', darkMode);
-		element.classList.toggle('highcharts-light', !darkMode);
-	});
 
 	Object.values(appState.charts).forEach((chart) => {
 		chart.update({ chart: { backgroundColor: 'transparent' } }, false, false, false);
@@ -472,6 +500,7 @@ function toggleDarkMode() {
 }
 
 function initializeApp() {
+	initializeTheme();
 	initializeCharts();
 	bindSyncedHoverHandlers();
 	initializeTooltips();
@@ -479,7 +508,6 @@ function initializeApp() {
 	resetChartAggregation();
 	onConfigChange();
 	updatePlayPauseButton();
-	updateDarkModeButton();
 }
 
 window.startSimulation = startSimulation;
