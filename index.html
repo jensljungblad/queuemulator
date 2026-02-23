@@ -17,7 +17,7 @@
   <body class="bg-body">
     <nav class="navbar navbar-expand-md sticky-top bg-body">
       <div class="container-fluid">
-        <span class="navbar-brand" href="#"><i class="bi-lightning-fill"></i> Queuemulator</span>
+        <span class="navbar-brand" href="#"><i class="bi-stack"></i> Queuemulator</span>
 
         <div>
           <button type="button" id="playPauseButton" onclick="toggleSimulation();" class="btn btn-link p-1"><i id="playPauseIcon" class="bi-play-fill fs-3"></i></button>
@@ -32,12 +32,12 @@
         <div class="col-12 col-lg-9 order-2 order-lg-1">
           <div class="row">
             <div class="col-12 col-lg-6">
-              <!-- Enqueue Rate -->
+              <!-- Enqueue rate -->
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                  <span>Enqueue Rate</span>
+                  <span>Enqueue rate</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="Incoming job rate (jobs per second) after applying enqueue rate jitter."></i>
+                    title="The number of jobs entering the queue per second"></i>
                 </div>
                 <div class="card-body">
                   <div id="enqueueRate" style="height:200px;" class="highcharts-light"></div>
@@ -50,7 +50,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Throughput</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="Completed jobs per second based on worker capacity, service time, and backlog."></i>
+                    title="The number of jobs completed per second"></i>
                 </div>
                 <div class="card-body">
                   <div id="throughput" style="height:200px;" class="highcharts-light"></div>
@@ -65,7 +65,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Utilization</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="Arrival rate divided by processing capacity (lambda/mu), shown as a percent. The red line marks 100% capacity."></i>
+                    title="The enqueue rate as a percentage of what your workers can handle — how hard they are working"></i>
                 </div>
                 <div class="card-body">
                   <div id="utilization" style="height:200px;" class="highcharts-light"></div>
@@ -78,7 +78,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Backlog</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="Current queued jobs waiting to be processed (latest value in each update window)."></i>
+                    title="The number of jobs waiting to be processed"></i>
                 </div>
                 <div class="card-body">
                   <div id="backlog" style="height:200px;" class="highcharts-light"></div>
@@ -88,28 +88,28 @@
           </div>
           <div class="row">
             <div class="col-12 col-lg-6">
-              <!-- Queue Latency -->
+              <!-- Wait Time -->
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                  <span>Queue latency</span>
+                  <span>Wait time</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="Time spent waiting in the queue before processing starts."></i>
+                    title="The time a job spends waiting before a worker picks it up"></i>
                 </div>
                 <div class="card-body">
-                  <div id="queueLatency" style="height:200px;" class="highcharts-light"></div>
+                  <div id="waitTime" style="height:200px;" class="highcharts-light"></div>
                 </div>
               </div>
             </div>
             <div class="col-12 col-lg-6">
-              <!-- Latency -->
+              <!-- Total Time -->
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                  <span>Latency</span>
+                  <span>Total time</span>
                   <i class="bi bi-info-circle" data-bs-toggle="tooltip" data-bs-placement="left"
-                    title="End-to-end latency: queue wait time plus service time."></i>
+                    title="The time a job takes from enqueue to completion"></i>
                 </div>
                 <div class="card-body">
-                  <div id="latency" style="height:200px;" class="highcharts-light"></div>
+                  <div id="totalTime" style="height:200px;" class="highcharts-light"></div>
                 </div>
               </div>
             </div>
@@ -145,17 +145,17 @@
               </div>
               <div class="form-floating mb-3">
                 <input type="text" class="form-control" value="100 ms">
-                <input type="range" class="form-range mt-1" id="queue_service_time" min=0 max=10000 value="100" step="10"
+                <input type="range" class="form-range mt-1" id="queue_processing_time" min=0 max=10000 value="100" step="10"
                   oninput="this.previousElementSibling.value = this.value + ' ms'"
                   onchange="onConfigChange()">
-                <label for="floatingInput">Service time</label>
+                <label for="floatingInput">Processing time</label>
               </div>
               <div class="form-floating mb-3">
                 <input type="text" class="form-control" value="10 %">
-                <input type="range" class="form-range mt-1" id="queue_service_time_jitter" min=0 max=100 value="10" step="1"
+                <input type="range" class="form-range mt-1" id="queue_processing_time_jitter" min=0 max=100 value="10" step="1"
                   oninput="this.previousElementSibling.value = this.value + ' %'"
                   onchange="onConfigChange()">
-                <label for="floatingInput">Service time jitter</label>
+                <label for="floatingInput">Processing time jitter</label>
               </div>
             </div>
           </div>

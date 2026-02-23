@@ -9,9 +9,9 @@ const appState = {
 	config: {
 		workers: 0,
 		enqueueRate: 0,
-		serviceTimeMs: 0,
+		processingTimeMs: 0,
 		enqueueRateJitterPct: 0,
-		serviceTimeJitterPct: 0
+		processingTimeJitterPct: 0
 	},
 	running: false,
 	timerId: null,
@@ -21,8 +21,8 @@ const appState = {
 		enqueueRateSum: 0,
 		throughputSum: 0,
 		utilizationSum: 0,
-		queueLatencySum: 0,
-		latencySum: 0,
+		waitTimeSum: 0,
+		totalTimeSum: 0,
 		backlogLast: 0
 	},
 	elapsedMs: 0,
@@ -90,8 +90,8 @@ function resetChartAggregation() {
 	appState.chartAggregation.enqueueRateSum = 0;
 	appState.chartAggregation.throughputSum = 0;
 	appState.chartAggregation.utilizationSum = 0;
-	appState.chartAggregation.queueLatencySum = 0;
-	appState.chartAggregation.latencySum = 0;
+	appState.chartAggregation.waitTimeSum = 0;
+	appState.chartAggregation.totalTimeSum = 0;
 	appState.chartAggregation.backlogLast = 0;
 }
 
@@ -111,8 +111,8 @@ function initializeCharts() {
 	appState.charts.throughput = buildChart('throughput', 'Throughput', 'jobs/s', 2);
 	appState.charts.utilization = buildChart('utilization', 'Utilization', '%', 1, null, [{ value: 100, className: 'threshold', zIndex: 1 }]);
 	appState.charts.backlog = buildChart('backlog', 'Backlog', 'jobs', 0);
-	appState.charts.queueLatency = buildChart('queueLatency', 'Queue latency', 'ms', 2, null, [], formatLatencyTooltipValue);
-	appState.charts.latency = buildChart('latency', 'Latency', 'ms', 2, null, [], formatLatencyTooltipValue);
+	appState.charts.waitTime = buildChart('waitTime', 'Wait time', 'ms', 2, null, [], formatTimeTooltipValue);
+	appState.charts.totalTime = buildChart('totalTime', 'Total time', 'ms', 2, null, [], formatTimeTooltipValue);
 }
 
 function getAllCharts() {
@@ -121,8 +121,8 @@ function getAllCharts() {
 		appState.charts.throughput,
 		appState.charts.utilization,
 		appState.charts.backlog,
-		appState.charts.queueLatency,
-		appState.charts.latency
+		appState.charts.waitTime,
+		appState.charts.totalTime
 	].filter((chart) => Boolean(chart));
 }
 
@@ -228,7 +228,7 @@ function clampNonNegative(value) {
 	return value;
 }
 
-function formatLatencyTooltipValue(valueMs) {
+function formatTimeTooltipValue(valueMs) {
 	const safeValueMs = clampNonNegative(valueMs);
 	if (safeValueMs >= 60000) {
 		return `${Highcharts.numberFormat(safeValueMs / 60000, 2)} min`;
@@ -244,15 +244,15 @@ function formatLatencyTooltipValue(valueMs) {
 function readConfigFromDom() {
 	const workersInput = document.getElementById('workers');
 	const enqueueRateInput = document.getElementById('queue_enqueue_rate');
-	const serviceTimeInput = document.getElementById('queue_service_time');
+	const processingTimeInput = document.getElementById('queue_processing_time');
 	const enqueueRateJitterInput = document.getElementById('queue_enqueue_rate_jitter');
-	const serviceTimeJitterInput = document.getElementById('queue_service_time_jitter');
+	const processingTimeJitterInput = document.getElementById('queue_processing_time_jitter');
 
 	appState.config.workers = clampNonNegative(toNumber(workersInput?.value));
 	appState.config.enqueueRate = clampNonNegative(toNumber(enqueueRateInput?.value));
-	appState.config.serviceTimeMs = clampNonNegative(toNumber(serviceTimeInput?.value));
+	appState.config.processingTimeMs = clampNonNegative(toNumber(processingTimeInput?.value));
 	appState.config.enqueueRateJitterPct = clampNonNegative(toNumber(enqueueRateJitterInput?.value));
-	appState.config.serviceTimeJitterPct = clampNonNegative(toNumber(serviceTimeJitterInput?.value));
+	appState.config.processingTimeJitterPct = clampNonNegative(toNumber(processingTimeJitterInput?.value));
 }
 
 function sampleWithJitter(meanValue, jitterPct) {
@@ -273,33 +273,33 @@ function pushPoint(chart, pointTimeMs, value) {
 	series.addPoint([pointTimeMs, clampNonNegative(value)], false, shouldShift, false);
 }
 
-function calculateProcessCapacityJobsPerSecond(serviceTimeMs) {
+function calculateProcessCapacityJobsPerSecond(processingTimeMs) {
 	const { workers } = appState.config;
 	if (workers <= 0) {
 		return 0;
 	}
 
-	if (serviceTimeMs <= 0) {
+	if (processingTimeMs <= 0) {
 		return Number.MAX_SAFE_INTEGER;
 	}
 
-	return workers / (serviceTimeMs / 1000);
+	return workers / (processingTimeMs / 1000);
 }
 
-function computeQueueWaitMs(backlog, throughput, serviceTimeMs) {
+function computeQueueWaitMs(backlog, throughput, processingTimeMs) {
 	if (throughput <= 0) {
-		return backlog > 0 ? serviceTimeMs : 0;
+		return backlog > 0 ? processingTimeMs : 0;
 	}
 
 	return clampNonNegative((backlog / throughput) * 1000);
 }
 
-function computeLatencyMs(queueWaitMs, serviceTimeMs) {
+function computeTotalTimeMs(queueWaitMs, processingTimeMs) {
 	if (!Number.isFinite(queueWaitMs)) {
 		return 0;
 	}
 
-	return clampNonNegative(queueWaitMs + serviceTimeMs);
+	return clampNonNegative(queueWaitMs + processingTimeMs);
 }
 
 function tickSimulation() {
@@ -307,8 +307,8 @@ function tickSimulation() {
 	appState.elapsedMs += SIM_TICK_MS;
 
 	const sampledEnqueueRate = sampleWithJitter(appState.config.enqueueRate, appState.config.enqueueRateJitterPct);
-	const sampledServiceTimeMs = sampleWithJitter(appState.config.serviceTimeMs, appState.config.serviceTimeJitterPct);
-	const processCapacity = calculateProcessCapacityJobsPerSecond(sampledServiceTimeMs);
+	const sampledProcessingTimeMs = sampleWithJitter(appState.config.processingTimeMs, appState.config.processingTimeJitterPct);
+	const processCapacity = calculateProcessCapacityJobsPerSecond(sampledProcessingTimeMs);
 	const utilizationRatio = processCapacity > 0 ? sampledEnqueueRate / processCapacity : 0;
 	const utilizationPct = clampNonNegative(utilizationRatio) * 100;
 
@@ -321,14 +321,14 @@ function tickSimulation() {
 	appState.backlog = clampNonNegative(appState.backlog);
 
 	const throughput = processedThisTick / dtSeconds;
-	const queueWaitMs = computeQueueWaitMs(appState.backlog, throughput, sampledServiceTimeMs);
-	const latencyMs = computeLatencyMs(queueWaitMs, sampledServiceTimeMs);
+	const queueWaitMs = computeQueueWaitMs(appState.backlog, throughput, sampledProcessingTimeMs);
+	const totalTimeMs = computeTotalTimeMs(queueWaitMs, sampledProcessingTimeMs);
 	appState.chartAggregation.tickCount += 1;
 	appState.chartAggregation.enqueueRateSum += sampledEnqueueRate;
 	appState.chartAggregation.throughputSum += throughput;
 	appState.chartAggregation.utilizationSum += utilizationPct;
-	appState.chartAggregation.queueLatencySum += Number.isFinite(queueWaitMs) ? queueWaitMs : 0;
-	appState.chartAggregation.latencySum += latencyMs;
+	appState.chartAggregation.waitTimeSum += Number.isFinite(queueWaitMs) ? queueWaitMs : 0;
+	appState.chartAggregation.totalTimeSum += totalTimeMs;
 	appState.chartAggregation.backlogLast = appState.backlog;
 
 	if (appState.chartAggregation.tickCount < CHART_UPDATE_EVERY_TICKS) {
@@ -341,8 +341,8 @@ function tickSimulation() {
 	const avgEnqueueRate = appState.chartAggregation.enqueueRateSum / pointCount;
 	const avgThroughput = appState.chartAggregation.throughputSum / pointCount;
 	const avgUtilization = appState.chartAggregation.utilizationSum / pointCount;
-	const avgQueueLatencyMs = appState.chartAggregation.queueLatencySum / pointCount;
-	const avgLatencyMs = appState.chartAggregation.latencySum / pointCount;
+	const avgWaitTimeMs = appState.chartAggregation.waitTimeSum / pointCount;
+	const avgTotalTimeMs = appState.chartAggregation.totalTimeSum / pointCount;
 	const backlogLast = Math.round(appState.chartAggregation.backlogLast);
 	resetChartAggregation();
 
@@ -350,16 +350,16 @@ function tickSimulation() {
 	pushPoint(appState.charts.throughput, nowMs, avgThroughput);
 	pushPoint(appState.charts.utilization, nowMs, avgUtilization);
 	pushPoint(appState.charts.backlog, nowMs, backlogLast);
-	pushPoint(appState.charts.queueLatency, nowMs, avgQueueLatencyMs);
-	pushPoint(appState.charts.latency, nowMs, avgLatencyMs);
+	pushPoint(appState.charts.waitTime, nowMs, avgWaitTimeMs);
+	pushPoint(appState.charts.totalTime, nowMs, avgTotalTimeMs);
 	applyFixedWindow(nowMs, false);
 
 	appState.charts.enqueueRate.redraw(false);
 	appState.charts.throughput.redraw(false);
 	appState.charts.utilization.redraw(false);
 	appState.charts.backlog.redraw(false);
-	appState.charts.queueLatency.redraw(false);
-	appState.charts.latency.redraw(false);
+	appState.charts.waitTime.redraw(false);
+	appState.charts.totalTime.redraw(false);
 }
 
 function clearTimer() {
@@ -452,8 +452,8 @@ function applyTheme(theme) {
 		document.getElementById('throughput'),
 		document.getElementById('utilization'),
 		document.getElementById('backlog'),
-		document.getElementById('queueLatency'),
-		document.getElementById('latency')
+		document.getElementById('waitTime'),
+		document.getElementById('totalTime')
 	];
 
 	chartElements.forEach((element) => {
