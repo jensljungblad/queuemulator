@@ -106,12 +106,12 @@ function applyFixedWindow(windowEndMs, redraw = false) {
 }
 
 function initializeCharts() {
-	appState.charts.enqueueRate = buildChart('enqueueRate', 'Enqueue Rate', 'jobs/s', 2);
+	appState.charts.enqueueRate = buildChart('enqueue_rate', 'Enqueue Rate', 'jobs/s', 2);
 	appState.charts.throughput = buildChart('throughput', 'Throughput', 'jobs/s', 2);
 	appState.charts.utilization = buildChart('utilization', 'Utilization', '%', 1, null, [{ value: 100, className: 'threshold', zIndex: 1 }]);
 	appState.charts.backlog = buildChart('backlog', 'Backlog', 'jobs', 0);
-	appState.charts.waitTime = buildChart('waitTime', 'Wait time', 'ms', 2, null, [], formatTimeTooltipValue);
-	appState.charts.totalTime = buildChart('totalTime', 'Total time', 'ms', 2, null, [], formatTimeTooltipValue);
+	appState.charts.waitTime = buildChart('wait_time', 'Wait time', 'ms', 2, null, [], formatTimeTooltipValue);
+	appState.charts.totalTime = buildChart('total_time', 'Total time', 'ms', 2, null, [], formatTimeTooltipValue);
 }
 
 function getAllCharts() {
@@ -369,7 +369,7 @@ function clearTimer() {
 }
 
 function updatePlayPauseButton() {
-	const icon = document.getElementById('playPauseIcon');
+	const icon = document.getElementById('play_pause_icon');
 	if (!icon) {
 		return;
 	}
@@ -460,12 +460,12 @@ function applyTheme(theme) {
 
 	const isDark = theme === 'dark';
 	const chartElements = [
-		document.getElementById('enqueueRate'),
+		document.getElementById('enqueue_rate'),
 		document.getElementById('throughput'),
 		document.getElementById('utilization'),
 		document.getElementById('backlog'),
-		document.getElementById('waitTime'),
-		document.getElementById('totalTime')
+		document.getElementById('wait_time'),
+		document.getElementById('total_time')
 	];
 
 	chartElements.forEach((element) => {
@@ -485,7 +485,7 @@ function initializeTheme() {
 }
 
 function updateDarkModeButton() {
-	const icon = document.getElementById('darkModeIcon');
+	const icon = document.getElementById('dark_mode_icon');
 	if (!icon) {
 		return;
 	}

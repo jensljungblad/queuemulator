@@ -21,10 +21,10 @@
         <span class="navbar-brand" href="#"><i class="bi-stack"></i> Queuemulator</span>
 
         <div>
-          <button type="button" id="playPauseButton" onclick="toggleSimulation();" class="btn btn-link p-1"><i id="playPauseIcon" class="bi-play-fill fs-3"></i></button>
+          <button type="button" id="play_pause_button" onclick="toggleSimulation();" class="btn btn-link p-1"><i id="play_pause_icon" class="bi-play-fill fs-3"></i></button>
           <button type="button" onclick="resetSimulation();" class="btn btn-link p-1"><i class="bi-stop-fill fs-3"></i></button>
           <button type="button" onclick="fastForwardSimulation();" class="btn btn-link p-1" title="Fast forward 30 seconds"><i class="bi-fast-forward-fill fs-3"></i></button>
-          <button type="button" onclick="toggleDarkMode();" class="btn btn-link"><i id="darkModeIcon" class="bi-moon-fill"></i></button>
+          <button type="button" onclick="toggleDarkMode();" class="btn btn-link"><i id="dark_mode_icon" class="bi-moon-fill"></i></button>
         </div>
       </div>
     </nav>
@@ -42,7 +42,7 @@
                     title="The number of jobs entering the queue per second"></i>
                 </div>
                 <div class="card-body">
-                  <div id="enqueueRate" style="height:200px;" class="highcharts-light"></div>
+                  <div id="enqueue_rate" style="height:200px;" class="highcharts-light"></div>
                 </div>
               </div>
             </div>
@@ -98,7 +98,7 @@
                     title="The time jobs spend waiting in the queue before being picked up by a worker"></i>
                 </div>
                 <div class="card-body">
-                  <div id="waitTime" style="height:200px;" class="highcharts-light"></div>
+                  <div id="wait_time" style="height:200px;" class="highcharts-light"></div>
                 </div>
               </div>
             </div>
@@ -111,7 +111,7 @@
                     title="The time jobs take from enqueue to completion"></i>
                 </div>
                 <div class="card-body">
-                  <div id="totalTime" style="height:200px;" class="highcharts-light"></div>
+                  <div id="total_time" style="height:200px;" class="highcharts-light"></div>
                 </div>
               </div>
             </div>
