@@ -43,12 +43,9 @@ function buildChart(containerId, title, yAxisTitle, valueDecimals = 2, yAxisMax 
 		time: { useUTC: false },
 		xAxis: {
 			type: 'datetime',
-			lineWidth: 0,
 			tickLength: 0,
 			labels: { enabled: false },
-			crosshair: {
-				width: 1
-			},
+			crosshair: true,
 			title: { text: null }
 		},
 		yAxis: {

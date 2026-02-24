@@ -24,6 +24,10 @@
   --highcharts-highlight-color-10: rgb(31, 44, 62);
 }
 
+.highcharts-xaxis .highcharts-axis-line {
+  display: none;
+}
+
 .threshold {
   stroke: #dc3545;
   stroke-width: 1;
