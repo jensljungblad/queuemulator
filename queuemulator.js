@@ -510,11 +510,26 @@ function toggleDarkMode() {
 	});
 }
 
+function updateNavbarScrolledState() {
+	const navbar = document.getElementById('navbar');
+	if (!navbar) {
+		return;
+	}
+
+	navbar.classList.toggle('shadow-sm', window.scrollY > 0);
+}
+
+function initializeNavbarShadow() {
+	updateNavbarScrolledState();
+	window.addEventListener('scroll', updateNavbarScrolledState, { passive: true });
+}
+
 function initializeApp() {
 	initializeTheme();
 	initializeCharts();
 	bindSyncedHoverHandlers();
 	initializeTooltips();
+	initializeNavbarShadow();
 	applyFixedWindow(getChartTimeMs(), true);
 	resetChartAggregation();
 	onConfigChange();
