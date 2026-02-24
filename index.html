@@ -19,7 +19,7 @@
   <body class="bg-body">
     <nav id="navbar" class="navbar navbar-expand-md sticky-top bg-body">
       <div class="container-fluid">
-        <span class="navbar-brand" href="#"><i class="bi-stack"></i> Queuemulator</span>
+        <span class="navbar-brand"><i class="bi-stack"></i> Queuemulator</span>
 
         <div class="d-flex align-items-center">
           <button type="button" id="play_pause_button" onclick="toggleSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem" aria-label="Play">
@@ -49,7 +49,7 @@
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Enqueue rate</span>
-                  <i class="bi bi-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-placement="left"
+                  <i class="bi bi-info-circle text-secondary" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="left"
                     title="The number of jobs added to the queue per second"></i>
                 </div>
                 <div class="card-body">
@@ -62,7 +62,7 @@
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Throughput</span>
-                  <i class="bi bi-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-placement="left"
+                  <i class="bi bi-info-circle text-secondary" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="left"
                     title="The number of jobs completed per second"></i>
                 </div>
                 <div class="card-body">
@@ -77,7 +77,7 @@
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Utilization</span>
-                  <i class="bi bi-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-placement="left"
+                  <i class="bi bi-info-circle text-secondary" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="left"
                     title="The enqueue rate as a percentage of what the workers can handle — how hard they are working"></i>
                 </div>
                 <div class="card-body">
@@ -90,7 +90,7 @@
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Backlog</span>
-                  <i class="bi bi-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-placement="left"
+                  <i class="bi bi-info-circle text-secondary" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="left"
                     title="The number of jobs waiting in the queue to be processed"></i>
                 </div>
                 <div class="card-body">
@@ -105,7 +105,7 @@
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Wait time</span>
-                  <i class="bi bi-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-placement="left"
+                  <i class="bi bi-info-circle text-secondary" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="left"
                     title="The time jobs spend waiting in the queue before being picked up by a worker"></i>
                 </div>
                 <div class="card-body">
@@ -118,7 +118,7 @@
               <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
                   <span>Total time</span>
-                  <i class="bi bi-info-circle text-secondary" data-bs-toggle="tooltip" data-bs-placement="left"
+                  <i class="bi bi-info-circle text-secondary" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="left"
                     title="The time jobs take from enqueue to completion"></i>
                 </div>
                 <div class="card-body">
@@ -131,61 +131,61 @@
         <div class="col-12 col-lg-3 order-1 order-lg-2">
           <!-- Settings -->
           <div class="card mb-3">
-            <div class="card-header" data-bs-toggle="collapse" href="#settings" style="cursor:pointer;">
+            <div class="card-header">
               Settings
             </div>
-            <div class="card-body collapse show" id="settings">
+            <div class="card-body" id="settings">
               <div class="form-floating mb-3">
-                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2"
+                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2" tabindex="0"
                   data-bs-toggle="tooltip" data-bs-placement="left" title="The number of workers processing jobs"></i>
                 <input type="number" id="workers_number" class="form-control" value="5" min="0" max="100" step="1"
                   oninput="this.nextElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <input type="range" class="form-range mt-1" id="workers" min=0 max=100 value="5" step="1"
+                <input type="range" class="form-range mt-1" id="workers" min="0" max="100" value="5" step="1"
                   oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
                 <label for="workers_number">Workers</label>
               </div>
               <div class="form-floating mb-3">
-                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2"
+                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2" tabindex="0"
                   data-bs-toggle="tooltip" data-bs-placement="left" title="The number of jobs added to the queue per second"></i>
                 <input type="number" id="queue_enqueue_rate_number" class="form-control" value="15" min="0" max="100" step="1"
                   oninput="this.nextElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <input type="range" class="form-range mt-1" id="queue_enqueue_rate" min=0 max=100 value="15" step="1"
+                <input type="range" class="form-range mt-1" id="queue_enqueue_rate" min="0" max="100" value="15" step="1"
                   oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
                 <label for="queue_enqueue_rate_number">Enqueue rate (jobs/s)</label>
               </div>
               <div class="form-floating mb-3">
-                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2"
+                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2" tabindex="0"
                   data-bs-toggle="tooltip" data-bs-placement="left" title="Random variation applied to the enqueue rate"></i>
                 <input type="number" id="queue_enqueue_rate_jitter_number" class="form-control" value="10" min="0" max="100" step="1"
                   oninput="this.nextElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <input type="range" class="form-range mt-1" id="queue_enqueue_rate_jitter" min=0 max=100 value="10" step="1"
+                <input type="range" class="form-range mt-1" id="queue_enqueue_rate_jitter" min="0" max="100" value="10" step="1"
                   oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
                 <label for="queue_enqueue_rate_jitter_number">Enqueue rate jitter (%)</label>
               </div>
               <div class="form-floating mb-3">
-                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2"
+                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2" tabindex="0"
                   data-bs-toggle="tooltip" data-bs-placement="left" title="The time each worker takes to process a job"></i>
                 <input type="number" id="queue_processing_time_number" class="form-control" value="250" min="0" max="5000" step="50"
                   oninput="this.nextElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <input type="range" class="form-range mt-1" id="queue_processing_time" min=0 max=5000 value="250" step="50"
+                <input type="range" class="form-range mt-1" id="queue_processing_time" min="0" max="5000" value="250" step="50"
                   oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
                 <label for="queue_processing_time_number">Processing time (ms)</label>
               </div>
               <div class="form-floating mb-3">
-                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2"
+                <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2" tabindex="0"
                   data-bs-toggle="tooltip" data-bs-placement="left" title="Random variation applied to the processing time"></i>
                 <input type="number" id="queue_processing_time_jitter_number" class="form-control" value="10" min="0" max="100" step="1"
                   oninput="this.nextElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <input type="range" class="form-range mt-1" id="queue_processing_time_jitter" min=0 max=100 value="10" step="1"
+                <input type="range" class="form-range mt-1" id="queue_processing_time_jitter" min="0" max="100" value="10" step="1"
                   oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
                 <label for="queue_processing_time_jitter_number">Processing time jitter (%)</label>
