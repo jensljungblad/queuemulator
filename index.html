@@ -20,10 +20,20 @@
       <div class="container-fluid">
         <span class="navbar-brand" href="#"><i class="bi-stack"></i> Queuemulator</span>
 
-        <div>
-          <button type="button" id="play_pause_button" onclick="toggleSimulation();" class="btn btn-link p-1"><i id="play_pause_icon" class="bi-play-fill fs-3"></i></button>
-          <button type="button" onclick="resetSimulation();" class="btn btn-link p-1"><i class="bi-stop-fill fs-3"></i></button>
-          <button type="button" onclick="fastForwardSimulation();" class="btn btn-link p-1" title="Fast forward 30 seconds"><i class="bi-fast-forward-fill fs-3"></i></button>
+        <div class="d-flex align-items-center">
+          <button type="button" id="play_pause_button" onclick="toggleSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem">
+            <i id="play_pause_icon" class="bi-play-fill"></i>
+            <small id="play_pause_label">Play</small>
+          </button>
+          <button type="button" onclick="resetSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem">
+            <i class="bi-stop-fill"></i>
+            <small>Reset</small>
+          </button>
+          <button type="button" onclick="fastForwardSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem" title="Fast forward 30 seconds">
+            <i class="bi-fast-forward-fill"></i>
+            <small>+30s</small>
+          </button>
+          <div class="vr mx-2"></div>
           <button type="button" onclick="toggleDarkMode();" class="btn btn-link"><i id="dark_mode_icon" class="bi-moon-fill"></i></button>
         </div>
       </div>

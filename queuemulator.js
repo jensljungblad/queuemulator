@@ -370,12 +370,17 @@ function clearTimer() {
 
 function updatePlayPauseButton() {
 	const icon = document.getElementById('play_pause_icon');
+	const label = document.getElementById('play_pause_label');
 	if (!icon) {
 		return;
 	}
 
 	icon.classList.toggle('bi-play-fill', !appState.running);
 	icon.classList.toggle('bi-pause-fill', appState.running);
+
+	if (label) {
+		label.textContent = appState.running ? 'Pause' : 'Play';
+	}
 }
 
 function startSimulation() {
