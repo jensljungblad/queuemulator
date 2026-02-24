@@ -38,6 +38,9 @@ function buildChart(containerId, title, yAxisTitle, valueDecimals = 2, yAxisMax 
 			styledMode: true
 		},
 		title: { text: null },
+		accessibility: {
+			description: title
+		},
 		credits: { enabled: false },
 		legend: { enabled: false },
 		time: { useUTC: false },
@@ -103,7 +106,7 @@ function applyFixedWindow(windowEndMs, redraw = false) {
 }
 
 function initializeCharts() {
-	appState.charts.enqueueRate = buildChart('enqueue_rate', 'Enqueue Rate', 'jobs/s', 2);
+	appState.charts.enqueueRate = buildChart('enqueue_rate', 'Enqueue rate', 'jobs/s', 2);
 	appState.charts.throughput = buildChart('throughput', 'Throughput', 'jobs/s', 2);
 	appState.charts.utilization = buildChart('utilization', 'Utilization', '%', 1, null, [{ value: 100, className: 'threshold', zIndex: 1 }]);
 	appState.charts.backlog = buildChart('backlog', 'Backlog', 'jobs', 0);
