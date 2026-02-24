@@ -149,10 +149,10 @@
               <div class="form-floating mb-3">
                 <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2"
                   data-bs-toggle="tooltip" data-bs-placement="left" title="The number of jobs added to the queue per second"></i>
-                <input type="number" id="queue_enqueue_rate_number" class="form-control" value="10" min="0" max="100" step="1"
+                <input type="number" id="queue_enqueue_rate_number" class="form-control" value="15" min="0" max="100" step="1"
                   oninput="this.nextElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <input type="range" class="form-range mt-1" id="queue_enqueue_rate" min=0 max=100 value="10" step="1"
+                <input type="range" class="form-range mt-1" id="queue_enqueue_rate" min=0 max=100 value="15" step="1"
                   oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
                 <label for="queue_enqueue_rate_number">Enqueue rate (jobs/s)</label>
@@ -171,10 +171,10 @@
               <div class="form-floating mb-3">
                 <i class="bi bi-info-circle text-secondary position-absolute top-0 end-0 mt-1 me-2"
                   data-bs-toggle="tooltip" data-bs-placement="left" title="The time each worker takes to process a job"></i>
-                <input type="number" id="queue_processing_time_number" class="form-control" value="100" min="0" max="10000" step="10"
+                <input type="number" id="queue_processing_time_number" class="form-control" value="250" min="0" max="5000" step="50"
                   oninput="this.nextElementSibling.value = this.value"
                   onchange="onConfigChange()">
-                <input type="range" class="form-range mt-1" id="queue_processing_time" min=0 max=10000 value="100" step="10"
+                <input type="range" class="form-range mt-1" id="queue_processing_time" min=0 max=5000 value="250" step="50"
                   oninput="this.previousElementSibling.value = this.value"
                   onchange="onConfigChange()">
                 <label for="queue_processing_time_number">Processing time (ms)</label>
