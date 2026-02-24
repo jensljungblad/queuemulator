@@ -366,6 +366,7 @@ function clearTimer() {
 }
 
 function updatePlayPauseButton() {
+	const button = document.getElementById('play_pause_button');
 	const icon = document.getElementById('play_pause_icon');
 	const label = document.getElementById('play_pause_label');
 	if (!icon) {
@@ -375,8 +376,12 @@ function updatePlayPauseButton() {
 	icon.classList.toggle('bi-play-fill', !appState.running);
 	icon.classList.toggle('bi-pause-fill', appState.running);
 
+	const text = appState.running ? 'Pause' : 'Play';
 	if (label) {
-		label.textContent = appState.running ? 'Pause' : 'Play';
+		label.textContent = text;
+	}
+	if (button) {
+		button.setAttribute('aria-label', text);
 	}
 }
 
@@ -487,6 +492,7 @@ function initializeTheme() {
 }
 
 function updateDarkModeButton() {
+	const button = document.getElementById('dark_mode_icon')?.closest('button');
 	const icon = document.getElementById('dark_mode_icon');
 	if (!icon) {
 		return;
@@ -496,6 +502,9 @@ function updateDarkModeButton() {
 	const darkMode = currentTheme === 'dark';
 	icon.classList.toggle('bi-sun-fill', darkMode);
 	icon.classList.toggle('bi-moon-fill', !darkMode);
+	if (button) {
+		button.setAttribute('aria-label', darkMode ? 'Switch to light mode' : 'Switch to dark mode');
+	}
 }
 
 function toggleDarkMode() {

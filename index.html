@@ -21,20 +21,20 @@
         <span class="navbar-brand" href="#"><i class="bi-stack"></i> Queuemulator</span>
 
         <div class="d-flex align-items-center">
-          <button type="button" id="play_pause_button" onclick="toggleSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem">
-            <i id="play_pause_icon" class="bi-play-fill"></i>
-            <small id="play_pause_label">Play</small>
+          <button type="button" id="play_pause_button" onclick="toggleSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem" aria-label="Play">
+            <i id="play_pause_icon" class="bi-play-fill" aria-hidden="true"></i>
+            <small id="play_pause_label" aria-hidden="true">Play</small>
           </button>
-          <button type="button" onclick="resetSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem">
-            <i class="bi-stop-fill"></i>
-            <small>Reset</small>
+          <button type="button" onclick="resetSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem" aria-label="Reset">
+            <i class="bi-stop-fill" aria-hidden="true"></i>
+            <small aria-hidden="true">Reset</small>
           </button>
-          <button type="button" onclick="fastForwardSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem" title="Fast forward 30 seconds">
-            <i class="bi-fast-forward-fill"></i>
-            <small>+30s</small>
+          <button type="button" onclick="fastForwardSimulation();" class="btn btn-link p-1 d-inline-flex flex-column align-items-center text-decoration-none lh-1" style="min-width: 3.5rem" aria-label="Fast forward 30 seconds">
+            <i class="bi-fast-forward-fill" aria-hidden="true"></i>
+            <small aria-hidden="true">+30s</small>
           </button>
           <div class="vr mx-2"></div>
-          <button type="button" onclick="toggleDarkMode();" class="btn btn-link"><i id="dark_mode_icon" class="bi-moon-fill"></i></button>
+          <button type="button" onclick="toggleDarkMode();" class="btn btn-link" aria-label="Switch to dark mode"><i id="dark_mode_icon" class="bi-moon-fill" aria-hidden="true"></i></button>
         </div>
       </div>
     </nav>
