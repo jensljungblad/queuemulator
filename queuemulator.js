@@ -423,6 +423,19 @@ function resetSimulation() {
 	applyFixedWindow(getChartTimeMs(), true);
 }
 
+function fastForwardSimulation(seconds = 30) {
+	const safeSeconds = clampNonNegative(toNumber(seconds));
+	if (safeSeconds <= 0) {
+		return;
+	}
+
+	readConfigFromDom();
+	const ticksToRun = Math.round((safeSeconds * 1000) / SIM_TICK_MS);
+	for (let tick = 0; tick < ticksToRun; tick += 1) {
+		tickSimulation();
+	}
+}
+
 function onConfigChange() {
 	readConfigFromDom();
 }
@@ -512,6 +525,7 @@ window.startSimulation = startSimulation;
 window.stopSimulation = stopSimulation;
 window.toggleSimulation = toggleSimulation;
 window.resetSimulation = resetSimulation;
+window.fastForwardSimulation = fastForwardSimulation;
 window.onConfigChange = onConfigChange;
 window.toggleDarkMode = toggleDarkMode;
 
